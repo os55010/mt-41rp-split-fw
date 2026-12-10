@@ -4,56 +4,66 @@
 #include <dt-bindings/zmk/outputs.h>
 
 /*
- * sequencer pad のキーマップ。sequencer（https://sequencer.web.os55010.net）のスタジオの
- * ショートカットをそのまま送る BLE キーボード。
+ * sequencer pad のキーマップ。sequencer（https://sequencer.web.os55010.net）のスタジオに
+ * キーをそのまま送る BLE キーボード。
  *
- *            (E1) (E2)
- *   2   3   4   5
- *   6   7   8   9
- *  10  11  12  13
- *  14  15  16  17
+ *   位置番号: 0 = 左のノブの押し込み、1〜48 = キー（左上から右へ、12 個ずつ 4 段）
  *
- * 拡大は Ctrl + テンキーの +、縮小は Ctrl + -、全体表示は Ctrl + 0 を送る
- * （US 配列でも JIS 配列でも同じ文字になるキーだけを使う）。
+ * レイヤーは 2 つで、左のノブの押し込みで切り替える。
+ *   操作（起動したとき）: スタジオのショートカット
+ *   鍵盤: 48 キーが 4 オクターブの鍵盤（横 12 キー = 半音 12 個、いちばん下の段がいちばん低い）
+ * 切り替えるとき、アプリの「鍵盤モード」を入れる F13 / 切る F14 も送るので、パッドとアプリの状態がそろう。
+ * 鍵盤のキーは、アプリが場所（KeyboardEvent.code）で見る。US 配列のキーボードの上 4 段と同じ並び。
  */
 
-#define FN 1
+#define KEYS 1
 
 / {
+    macros {
+        // 鍵盤へ: アプリの鍵盤モードを入れて、鍵盤のレイヤーへ
+        keys_on: keys_on {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp F13 &to KEYS>;
+        };
+
+        // 操作へ: アプリの鍵盤モードを切って、操作のレイヤーへ
+        keys_off: keys_off {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp F14 &to 0>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
-        // 左のノブ: 回す = ← / →（グリッドぶん移動）、押す = L（ループ）
-        // 右のノブ: 回す = 横に縮小 / 拡大、押す = Ctrl+0（全体を表示）
-        // 1 段目: 道具（選択・鉛筆・分割・消しゴム）
-        // 2 段目: 元に戻す・やり直す・コピー・貼り付け
-        // 3 段目: スナップ・メトロノーム・複製・削除
-        // 4 段目: FN・選択を解除・保存・再生 / 一時停止
+        // 操作。左のノブ: 回す = ← / →、押す = 鍵盤へ。右のノブ: 回す = 横に縮小 / 拡大
+        // 1 段目: 道具 4 つ | 全体を表示・ショートカット一覧 | 接続先 1〜3・接続先を消す・USB / BLE・ブートローダー
+        // 2 段目: 元に戻す・やり直す・コピー・貼り付け | すべて選択・複製
+        // 3 段目: スナップ・メトロノーム・ループ・削除 | ↑ と BackSpace
+        // 4 段目: Shift・選択を解除・保存・再生 / 一時停止 | ← ↓ →
         default_layer {
             bindings = <
-                                                          &kp L       &kp LC(N0)
-                &kp N1       &kp N2          &kp N3       &kp N4
-                &kp LC(Z)    &kp LC(LS(Z))   &kp LC(C)    &kp LC(V)
-                &kp S        &kp K           &kp LC(D)    &kp DEL
-                &mo FN       &kp ESC         &kp LC(S)    &kp SPACE
+                &keys_on
+                &kp N1    &kp N2        &kp N3    &kp N4    &kp LC(N0) &kp LS(SLASH) &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_CLR &out OUT_TOG &bootloader
+                &kp LC(Z) &kp LC(LS(Z)) &kp LC(C) &kp LC(V) &kp LC(A)  &kp LC(D)     &none        &none        &none        &none      &none        &none
+                &kp S     &kp K         &kp L     &kp DEL   &none      &none         &kp UP       &kp BSPC     &none        &none      &none        &none
+                &kp LSHFT &kp ESC       &kp LC(S) &kp SPACE &none      &kp LEFT      &kp DOWN     &kp RIGHT    &none        &none      &none        &none
             >;
             sensor-bindings = <&inc_dec_kp LEFT RIGHT &inc_dec_kp LC(MINUS) LC(KP_PLUS)>;
         };
 
-        // FN を押している間
-        // 左のノブ: 回す = ↓ / ↑（半音）、右のノブ: 回す = Shift+↓ / ↑（オクターブ）
-        // 1 段目: Bluetooth の接続先 1〜3・今の接続先を消す
-        // 2 段目: すべて選択・ショートカット一覧・USB / BLE の切り替え・ブートローダー
-        // 3 段目: ↑ と BackSpace、4 段目: ← ↓ →
-        fn_layer {
+        // 鍵盤。ノブは操作のときと同じ。左のノブを押すと操作へ戻る
+        keys_layer {
             bindings = <
-                                                          &trans      &trans
-                &bt BT_SEL 0 &bt BT_SEL 1    &bt BT_SEL 2 &bt BT_CLR
-                &kp LC(A)    &kp LS(SLASH)   &out OUT_TOG &bootloader
-                &trans       &kp UP          &trans       &kp BSPC
-                &trans       &kp LEFT        &kp DOWN     &kp RIGHT
+                &keys_off
+                &kp N1    &kp N2 &kp N3 &kp N4 &kp N5 &kp N6 &kp N7 &kp N8    &kp N9  &kp N0   &kp MINUS &kp EQUAL
+                &kp Q     &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I     &kp O   &kp P    &kp LBKT  &kp RBKT
+                &kp A     &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K     &kp L   &kp SEMI &kp SQT   &kp BSLH
+                &kp GRAVE &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M     &kp COMMA &kp DOT &kp FSLH &kp NON_US_BSLH
             >;
-            sensor-bindings = <&inc_dec_kp DOWN UP &inc_dec_kp LS(DOWN) LS(UP)>;
+            sensor-bindings = <&inc_dec_kp LEFT RIGHT &inc_dec_kp LC(MINUS) LC(KP_PLUS)>;
         };
     };
 };

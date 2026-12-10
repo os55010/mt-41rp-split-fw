@@ -1,0 +1,9 @@
+file_format: "1"
+id: seqpad
+name: sequencer pad
+type: shield
+url: https://github.com/os55010-org/mt-41rp-split
+requires: [xiao_ble]
+features:
+  - keys
+  - encoder

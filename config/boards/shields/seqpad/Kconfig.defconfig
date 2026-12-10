@@ -1,0 +1,6 @@
+if SHIELD_SEQPAD
+
+config ZMK_KEYBOARD_NAME
+    default "seqpad"
+
+endif

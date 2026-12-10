@@ -7,7 +7,7 @@
  * sequencer pad のキーマップ。sequencer（https://sequencer.web.os55010.net）のスタジオに
  * キーをそのまま送る BLE キーボード。
  *
- *   位置番号: 0 = 左のノブの押し込み、1〜48 = キー（左上から右へ、12 個ずつ 4 段）
+ *   位置番号: 0 = 左のノブの押し込み、1 = 右のノブの押し込み、2〜49 = キー（左上から右へ、12 個ずつ 4 段）
  *
  * レイヤーは 2 つで、左のノブの押し込みで切り替える。
  *   操作（起動したとき）: スタジオのショートカット
@@ -38,14 +38,14 @@
     keymap {
         compatible = "zmk,keymap";
 
-        // 操作。左のノブ: 回す = ← / →、押す = 鍵盤へ。右のノブ: 回す = 横に縮小 / 拡大
+        // 操作。左のノブ: 回す = ← / →、押す = 鍵盤へ。右のノブ: 回す = 横に縮小 / 拡大、押す = 全体を表示
         // 1 段目: 道具 4 つ | 全体を表示・ショートカット一覧 | 接続先 1〜3・接続先を消す・USB / BLE・ブートローダー
         // 2 段目: 元に戻す・やり直す・コピー・貼り付け | すべて選択・複製
         // 3 段目: スナップ・メトロノーム・ループ・削除 | ↑ と BackSpace
         // 4 段目: Shift・選択を解除・保存・再生 / 一時停止 | ← ↓ →
         default_layer {
             bindings = <
-                &keys_on
+                &keys_on &kp LC(N0)
                 &kp N1    &kp N2        &kp N3    &kp N4    &kp LC(N0) &kp LS(SLASH) &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_CLR &out OUT_TOG &bootloader
                 &kp LC(Z) &kp LC(LS(Z)) &kp LC(C) &kp LC(V) &kp LC(A)  &kp LC(D)     &none        &none        &none        &none      &none        &none
                 &kp S     &kp K         &kp L     &kp DEL   &none      &none         &kp UP       &kp BSPC     &none        &none      &none        &none
@@ -57,7 +57,7 @@
         // 鍵盤。ノブは操作のときと同じ。左のノブを押すと操作へ戻る
         keys_layer {
             bindings = <
-                &keys_off
+                &keys_off &kp LC(N0)
                 &kp N1    &kp N2 &kp N3 &kp N4 &kp N5 &kp N6 &kp N7 &kp N8    &kp N9  &kp N0   &kp MINUS &kp EQUAL
                 &kp Q     &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I     &kp O   &kp P    &kp LBKT  &kp RBKT
                 &kp A     &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K     &kp L   &kp SEMI &kp SQT   &kp BSLH

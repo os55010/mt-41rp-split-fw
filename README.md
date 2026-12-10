@@ -55,22 +55,22 @@ GitHub Actions（`.github/workflows/build.yml`）で次の 4 つがビルドさ�
 
 ## sequencer pad（`config/boards/shields/seqpad/`、`config/seqpad.keymap`）
 [sequencer](https://sequencer.web.os55010.net) 用のコントローラ（[mt-41rp-split の sequencer-pad](https://github.com/os55010-org/mt-41rp-split/tree/main/sequencer-pad)）。
-12×4 キーとロータリーエンコーダ 2 個（押し込みが使えるのは左だけ）の、分割でない BLE キーボード。
+12×4 キーと押し込み付きロータリーエンコーダ 2 個の、分割でない BLE キーボード。
 
 - MCU: Seeed XIAO nRF52840 **Plus**（フレキ基板 `xiao-plus-fpc` にのせる）。ボードは `xiao_ble` のまま使い、Plus で増えたピンは `&gpio1 3` のように直接書いている
-- 位置番号: 0 = 左のノブの押し込み、1〜48 = キー（左上から右へ、12 個ずつ 4 段）
-- マトリクスは 7×7（フレキの信号が 18 本なので、行 4 + 列 12 は引けない）。左 6 列 = row1〜4 × col1〜6、右 6 列 = row5〜7 × col1〜7 と row1〜3 × col7、ノブの押し込み = row4 × col7
+- 位置番号: 0 = 左のノブの押し込み、1 = 右のノブの押し込み、2〜49 = キー（左上から右へ、12 個ずつ 4 段）
+- マトリクスは 7 行 × 8 列（XIAO Plus で使える GPIO が 19 本なので、行 4 + 列 12 は引けない）。左 6 列 = row1〜4 × col1〜6、右 6 列 = row5〜7 × col1〜8、ノブの押し込み = row1 × col7（左）と row2 × col7（右）
 
 | ネット | XIAO | nRF52840 |
 |---|---|---|
 | row1〜row4 | D0〜D3 | P0.02 / P0.03 / P0.28 / P0.29 |
 | row5〜row7 | D11 / D12 / D13（Plus） | P0.15 / P0.19 / P1.01 |
 | col1〜col5 | D6〜D10 | P1.11〜P1.15 |
-| col6 / col7 | D17 / D18（Plus） | P1.03 / P1.05 |
+| col6 / col7 / col8 | D17 / D18 / D15（Plus。D15 は NFC2） | P1.03 / P1.05 / P0.10 |
 | 左のノブ A / B | D4 / D5 | P0.04 / P0.05 |
 | 右のノブ A / B | D19 / D14（Plus。D14 は NFC1） | P1.07 / P0.09 |
 
-- D14 は NFC のピンなので、overlay に `&uicr { nfct-pins-as-gpios; };` を入れている
+- D14・D15 は NFC のピンなので、overlay に `&uicr { nfct-pins-as-gpios; };` を入れている
 - D16（P0.31）は電池の電圧を読むピンなので使っていない
 
 ### キーマップ
@@ -87,7 +87,7 @@ GitHub Actions（`.github/workflows/build.yml`）で次の 4 つがビルドさ�
 **鍵盤**: 48 キーが 4 オクターブの鍵盤。横 12 キーが半音 12 個（左が C）で、いちばん下の段が C2〜、上の段ほど 1 オクターブ高い。
 送るのは US 配列の上 4 段と同じ場所のキー（`1`〜`=`、`Q`〜`]`、`A`〜`\`、`` ` `` `Z`〜`/` と `NON_US_BSLH`）で、アプリは場所（`KeyboardEvent.code`）で音を決める。
 
-- 左のノブ: 回す = ← / →。右のノブ: 回す = 横に縮小 / 拡大（Ctrl + `-` / Ctrl + テンキーの `+`）
+- 左のノブ: 回す = ← / →、押す = レイヤーの切り替え。右のノブ: 回す = 横に縮小 / 拡大（Ctrl + `-` / Ctrl + テンキーの `+`）、押す = 全体を表示（Ctrl+0）
 - 同時に鳴らせるのは 6 音まで（ZMK の標準の HID レポート）
 - エンコーダは 20 クリック・20 パルスの EC11 / EC12 を想定（`steps = <80>`、`triggers-per-rotation = <20>`）。回す向きが逆なら `seqpad.overlay` の `a-gpios` と `b-gpios` を入れ替える
 - **実機ではまだ動かしていない**（ビルドが通ることだけ確認）

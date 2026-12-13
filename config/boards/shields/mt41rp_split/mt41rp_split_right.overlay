@@ -4,12 +4,12 @@
 #include <input/processors.dtsi>
 
 &default_transform {
-    col-offset = <6>;
+    col-offset = <5>;
 };
 
 &kscan0 {
     col-gpios
-        = <&gpio1 11 GPIO_ACTIVE_HIGH>  // D6  col1（最下段は親指）
+        = <&gpio1 11 GPIO_ACTIVE_HIGH>  // D6  col1
         , <&gpio1 12 GPIO_ACTIVE_HIGH>  // D7  col2
         , <&gpio1 13 GPIO_ACTIVE_HIGH>  // D8  col3
         , <&gpio1 14 GPIO_ACTIVE_HIGH>  // D9  col4

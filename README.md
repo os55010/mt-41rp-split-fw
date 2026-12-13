@@ -1,6 +1,7 @@
 # mt-41rp split ファームウェア（ZMK）
 
-[mt-41rp split](https://github.com/os55010-org/mt-41rp-split)（左右分割・無線・41キー＋トラックボール）用の ZMK 設定。
+[mt-41rp split](https://github.com/os55010-org/mt-41rp-split)（左右分割・無線・35キー＋トラックボール）用の ZMK 設定。
+格子配列（`left/`・`right/`）とカラムスタッガード（`stagger/`）の**両方の基板に同じファームウェア**を書き込める（回路が同じで、違うのはキーの位置だけ）。
 [mt42](https://github.com/os55010/mt42) / [ortho42tb](https://github.com/os55010/ortho42tb) をもとにしている。
 
 ## 構成
@@ -23,20 +24,25 @@ GitHub Actions（`.github/workflows/build.yml`）で次の 4 つがビルドさ�
   0  1  2  3  4          5  6  7  8  9
  10 11 12 13 14         15 16 17 18 19
  20 21 22 23 24         25 26 27 28 29
- 30 31 32 33 34 35   36 37 (TB) 38 39 40
+          30 31 32   33 34 (TB)
 ```
-35 は左手の MCU 列の親指キー、36 は右手の MCU 列の親指キー、TB はトラックボール。
+30〜32 は左手の親指（外側から）、33・34 は右手の親指（内側から）、TB はトラックボール。
+
+- ZMK Studio の絵（キーの配置）は「Ortholinear」と「Column stagger」の 2 つを入れてある。既定は Ortholinear で、Studio で切り替えられる。どちらを選んでもキーの動作は同じ。
+- Ctrl / Win / Alt / Shift はホームロウの長押し: A / S / D / F = Win / Alt / Ctrl / Shift、J / K / L = Shift / Ctrl / Alt。
+  反対の手のキー（か親指）を一緒に押したときだけ修飾になる（例: Ctrl+C は K を押したまま C）。
+- ブートローダー: BLUETOOTH レイヤー（右下の端のキーの長押し）で、右手は P、左手は A の位置。
 
 ## ピンアサイン（ハードウェアの README と基板のネットから確認）
 | ネット | 左手 | 右手 |
 |---|---|---|
 | row1〜row4 | D0〜D3（P0.02 / P0.03 / P0.28 / P0.29） | 同左 |
-| col1〜col5 | D6〜D10（P1.11〜P1.15） | 同左 |
-| col6 | D4（P0.04、親指キー） | ― |
+| col1〜col5 | D6〜D10（P1.11〜P1.15）。col1 が外側（小指） | 同左。col1 が内側（人差し指） |
+| 親指の行（row4） | col3〜col5 | col2・col3 |
 | sdio / sclk | ― | D4（P0.04）/ D5（P0.05） |
 | cs / mot | ― | NFC1（P0.09）/ NFC2（P0.10） |
 
-- マトリクスは COL2ROW。右手は `col-offset = <6>` で、全体を 4 行 × 11 列として扱う
+- マトリクスは COL2ROW。右手は `col-offset = <5>` で、全体を 4 行 × 10 列として扱う
 - 右手は NFC ピンを GPIO に使うので、overlay に `&uicr { nfct-pins-as-gpios; };` を入れている
 - D6 / D7 を col に使うので `xiao_serial` は無効化している
 

@@ -71,7 +71,9 @@
         spi-max-frequency = <2000000>;
         irq-gpios = <&gpio0 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;  // NFC2 mot
 
-        // センサーの向き: ortho42tb（invert-x / invert-y）から 180° 回転させたもの。
-        // 180° 回転は X・Y の両方の反転なので、どちらの invert も付けない。
+        // センサーの向き: 180° 回転（X・Y の両方を反転）。ortho42tb と同じ設定。
+        // カーソルもスクロールも、上下左右が逆になる。元に戻すときは 2 行とも消す。
+        invert-x;
+        invert-y;
     };
 };

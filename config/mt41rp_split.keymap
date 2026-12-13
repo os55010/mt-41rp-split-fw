@@ -143,16 +143,16 @@
                 &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9         &kp R        &kp T                         &kp Y         &out OUT_TOG  &kp Y      &kp U      &kp I
                 &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6         &kp F        &kp G                         &kp H         &kp J         &kp K      &kp L      &kp P
                 &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3         &kp V        &kp B                         &kp B         &kp N         &kp M      &kp COMMA  &kp DOT
-                                                        &lt 1 SPACE  &mkp MB1  &mkp MB2      &lt 2 SPACE  &kp BACKSPACE
+                                                        &kp NUMBER_0  &mkp MB1  &mkp MB2      &lt 2 SPACE  &kp BACKSPACE
             >;
         };
 
         BLUETOOTH {
             bindings = <
                 &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                  &trans  &trans  &trans  &trans  &bootloader
-                &bootloader     &trans        &trans        &trans        &trans                        &trans  &trans  &trans  &trans  &trans
+                &trans          &trans        &trans        &trans        &trans                        &trans  &trans  &trans  &trans  &trans
                 &bt BT_CLR_ALL  &trans        &trans        &trans        &trans                        &trans  &trans  &trans  &trans  &trans
-                                                        &trans  &trans  &trans      &trans  &trans
+                                                        &bootloader  &trans  &trans      &trans  &trans
             >;
         };
 

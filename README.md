@@ -29,8 +29,8 @@ GitHub Actions（`.github/workflows/build.yml`）で次の 4 つがビルドさ�
 30〜32 は左手の親指（外側から）、33・34 は右手の親指（内側から）、TB はトラックボール。
 
 - ZMK Studio の絵（キーの配置）は「Ortholinear」と「Column stagger」の 2 つを入れてある。既定は Ortholinear で、Studio で切り替えられる。どちらを選んでもキーの動作は同じ。
-- Ctrl / Win / Alt / Shift はホームロウの長押し: A / S / D / F = Win / Alt / Ctrl / Shift、J / K / L = Shift / Ctrl / Alt。
-  反対の手のキー（か親指）を一緒に押したときだけ修飾になる（例: Ctrl+C は K を押したまま C）。
+- Ctrl / Win / Alt / Shift はホームロウの長押し: A / S / D / F = Ctrl / Win / Alt / Shift、J / K / L = Ctrl / Win / Alt。L の右のキーは Shift（長押しではなく、ふつうの Shift）。
+  反対の手のキー（か親指）を一緒に押したときだけ修飾になる（例: Ctrl+C は J を押したまま C）。
 - ブートローダー: BLUETOOTH レイヤー（右下の端のキーの長押し）で、右手は P、左手は A の位置。
 
 ## ピンアサイン（ハードウェアの README と基板のネットから確認）

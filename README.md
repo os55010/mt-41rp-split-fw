@@ -31,6 +31,7 @@ GitHub Actions（`.github/workflows/build.yml`）で次の 4 つがビルドさ�
 - ZMK Studio の絵（キーの配置）は「Ortholinear」と「Column stagger」の 2 つを入れてある。既定は Ortholinear で、Studio で切り替えられる。どちらを選んでもキーの動作は同じ。
 - Ctrl / Win / Alt / Shift はホームロウの長押し: A / S / D / F = Ctrl / Win / Alt / Shift、J / K / L = Ctrl / Win / Alt。L の右のキーは Shift（長押しではなく、ふつうの Shift）。
   反対の手のキー（か親指）を一緒に押したときだけ修飾になる（例: Ctrl+C は J を押したまま C）。
+- CapsLock: 右下の端のキーを押したまま G（位置 14）。ホスト側で CapsLock がオンのままになったときの解除にも使う。
 - ブートローダー: BLUETOOTH レイヤー（右下の端のキーの長押し）で、右手は P の位置（位置 9）、左手は外側の親指（位置 30、Esc のキー）。
 
 ## レイヤー（`config/mt41rp_split.keymap`）
@@ -39,7 +40,7 @@ GitHub Actions（`.github/workflows/build.yml`）で次の 4 つがビルドさ�
 | 0 | DEFAULT | ― | QWERTY。M の右 2 つはマウスの左・右クリック |
 | 1 | FUNCTION | 親指の Esc か Enter の長押し | 記号と矢印、PageUp / PageDown、かな・英数 |
 | 2 | NUMBER | 親指の Space の長押し | 左手に 1〜9、左の外側の親指が 0 |
-| 3 | BLUETOOTH | 右下の端のキー（位置 29）の長押し | 接続先の切り替え（1 段目の左 5 つ）、全消去（Z の位置）、ブートローダー |
+| 3 | BLUETOOTH | 右下の端のキー（位置 29）の長押し | 接続先の切り替え（1 段目の左 5 つ）、CapsLock（G の位置）、全消去（Z の位置）、ブートローダー |
 | 4 | layer_4 | （キーからは入らない） | マウスの中・戻る・進むボタン |
 | 5 | SCROLL | 親指の Tab の長押し | 右手に矢印 |
 | 6 | layer_6 | （キーからは入らない） | 右手のホームロウに Ctrl / Win / Alt |

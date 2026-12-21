@@ -27,7 +27,7 @@
         compatible = "zmk,input-listener";
         device = <&trackball>;
         // センサーの向き: 時計回りに 90° 回す（X と Y を入れ替えてから X を反転。上 → 右、右 → 下）。
-        // ドライバーの invert-x / invert-y（180°）のあとに掛かる。元に戻すときは、この行と scroller の同じ行を消す。
+        // ドライバーの反転は無し。元に戻すときは、この行と scroller の同じ行を消す。
         input-processors = <&zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT)>;
         scroller {
             layers = <1 2 3 4 5>;
@@ -76,9 +76,7 @@
         spi-max-frequency = <2000000>;
         irq-gpios = <&gpio0 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;  // NFC2 mot
 
-        // センサーの向き: 180° 回転（X・Y の両方を反転）。ortho42tb と同じ設定。
-        // このあと、trackball_listener の zip_xy_transform でさらに時計回りに 90° 回している。
-        invert-x;
-        invert-y;
+        // センサーの向き: ここでは反転しない（invert-x / invert-y は、上下左右が逆になったので外した）。
+        // 向きは trackball_listener の zip_xy_transform で、時計回りに 90° 回している。
     };
 };

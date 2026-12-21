@@ -7,7 +7,7 @@
 ## 構成
 - MCU: Seeed XIAO nRF52840 × 2（BLE 分割）
 - **右手（トラックボール側）がセントラル**。ホストとの接続、ZMK Studio、トラックボールの処理は右手で行う
-- トラックボール: PAW3222（[zmk-driver-paw3222](https://github.com/os55010/zmk-driver-paw3222)）。向きは、センサーの出力を 180° 回したあと、さらに時計回りに 90° 回している（`mt41rp_split_right.overlay`）
+- トラックボール: PAW3222（[zmk-driver-paw3222](https://github.com/os55010/zmk-driver-paw3222)）。向きは、センサーの出力を時計回りに 90° 回している（`mt41rp_split_right.overlay`）
 
 ## ビルド
 GitHub Actions（`.github/workflows/build.yml`）で次の 4 つがビルドされる。

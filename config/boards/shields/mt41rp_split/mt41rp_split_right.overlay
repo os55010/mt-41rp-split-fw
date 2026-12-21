@@ -26,9 +26,14 @@
     trackball_listener {
         compatible = "zmk,input-listener";
         device = <&trackball>;
+        // センサーの向き: 時計回りに 90° 回す（X と Y を入れ替えてから X を反転。上 → 右、右 → 下）。
+        // ドライバーの invert-x / invert-y（180°）のあとに掛かる。元に戻すときは、この行と scroller の同じ行を消す。
+        input-processors = <&zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT)>;
         scroller {
             layers = <1 2 3 4 5>;
             input-processors = <
+                // （レイヤーの設定があるときは上の input-processors は通らないので、ここでも同じ回転を先に掛ける）
+                &zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT)
                 &zip_xy_to_scroll_mapper                       // XY移動でスクロール
                 &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT // スクロールのY軸を反転
                 &zip_scroll_scaler 1 16                        // スクロール感度調整
@@ -72,7 +77,7 @@
         irq-gpios = <&gpio0 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;  // NFC2 mot
 
         // センサーの向き: 180° 回転（X・Y の両方を反転）。ortho42tb と同じ設定。
-        // カーソルもスクロールも、上下左右が逆になる。元に戻すときは 2 行とも消す。
+        // このあと、trackball_listener の zip_xy_transform でさらに時計回りに 90° 回している。
         invert-x;
         invert-y;
     };
